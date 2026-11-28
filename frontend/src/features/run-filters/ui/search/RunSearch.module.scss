@@ -1,0 +1,23 @@
+.input {
+	inline-size: 100%;
+	min-inline-size: 0;
+	min-block-size: 2.5rem;
+	padding-inline: 0.75rem;
+	border: 1px solid #e5dfd6;
+	border-radius: 0.5rem;
+	background-color: #fffdfa;
+	color: var(--color-black);
+
+	@include mobile {
+		grid-column: 1 / -1;
+	}
+
+	&::placeholder {
+		color: var(--color-gray);
+	}
+
+	&:focus {
+		outline: none;
+		border-color: var(--color-ink);
+	}
+}

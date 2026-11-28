@@ -2,24 +2,14 @@ import { Link } from 'react-router'
 
 import type { Run } from '@shared/types'
 
-import { runStatusLabels } from '../model/runStatusLabels'
+import { formatRunDate, formatRunDuration } from '../lib/runFormat'
 
 import styles from './RunItem.module.scss'
+import { RunStatusBadge } from './RunStatusBadge'
 
 interface Props {
 	run: Run
 }
-
-const runDate = new Intl.DateTimeFormat('en', {
-	dateStyle: 'medium',
-	timeStyle: 'short'
-})
-const runDuration = new Intl.NumberFormat('en', {
-	style: 'unit',
-	unit: 'second',
-	unitDisplay: 'short',
-	maximumFractionDigits: 2
-})
 
 export const RunItem = (props: Props) => {
 	const { run } = props
@@ -48,9 +38,7 @@ export const RunItem = (props: Props) => {
 							Agent <strong>{agent}</strong>
 						</p>
 					</div>
-					<span className={styles.status} data-status={status}>
-						{runStatusLabels[status]}
-					</span>
+					<RunStatusBadge status={status} />
 				</header>
 
 				<dl className={styles.metadata}>
@@ -65,15 +53,13 @@ export const RunItem = (props: Props) => {
 					<div>
 						<dt>Created</dt>
 						<dd>
-							<time dateTime={createdAt}>
-								{runDate.format(new Date(createdAt))}
-							</time>
+							<time dateTime={createdAt}>{formatRunDate(createdAt)}</time>
 						</dd>
 					</div>
 					{durationSeconds !== null && (
 						<div>
 							<dt>Duration</dt>
-							<dd>{runDuration.format(durationSeconds)}</dd>
+							<dd>{formatRunDuration(durationSeconds)}</dd>
 						</div>
 					)}
 				</dl>
