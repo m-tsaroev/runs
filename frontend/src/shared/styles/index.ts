@@ -1,5 +1,4 @@
-import './fonts.scss'
-import './globals.scss'
+import './fonts.css'
 import './normalize.scss'
 import './utils.scss'
 import './variables.scss'

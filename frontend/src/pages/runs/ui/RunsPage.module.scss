@@ -1,0 +1,31 @@
+.section {
+	padding-block: fluid(48, 28);
+	color: var(--color-gray);
+}
+
+.title {
+	@include fluid-text(60, 36);
+
+	margin-block-end: var(--space-lg);
+	color: var(--color-black);
+	font-family: var(--font-family-heading);
+	font-weight: 900;
+	line-height: 1.05;
+	letter-spacing: -0.035em;
+
+	@media (prefers-reduced-motion: no-preference) {
+		animation: title-enter var(--duration) ease-out;
+	}
+}
+
+@keyframes title-enter {
+	from {
+		transform: translateY(-0.375rem);
+		opacity: 0.55;
+	}
+
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}

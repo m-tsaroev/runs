@@ -1,10 +1,16 @@
 :root {
+	--font-family: 'Inter 28pt', system-ui, sans-serif;
+	--font-family-heading: 'Playfair Display', Georgia, serif;
 	--container-width: 1280px;
 	--container-padding-x: 25px;
 	--color-background: #faf7f3;
 	--color-ink: #0a1a31;
 	--color-black: #151514;
 	--color-gray: #66625c;
+	--gray-light: var(--color-background);
+	--black: var(--color-black);
+	--color-dark: var(--color-ink);
 	--space-md: 1rem;
 	--space-lg: 2rem;
+	--duration: 0.2s;
 }

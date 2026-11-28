@@ -1,11 +1,11 @@
-import { MotionConfig } from 'motion/react'
+import { AppProviders } from '@app/providers/AppProviders'
+import { router } from '@app/router'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router/dom'
 
-import { router } from '@app/router'
+import '@shared/styles'
 
-import '@shared/styles/variables.scss'
 import '../styles/global.scss'
 
 const root = document.getElementById('root')
@@ -16,8 +16,8 @@ if (!root) {
 
 createRoot(root).render(
 	<StrictMode>
-		<MotionConfig reducedMotion="user">
+		<AppProviders>
 			<RouterProvider router={router} />
-		</MotionConfig>
-	</StrictMode>,
+		</AppProviders>
+	</StrictMode>
 )

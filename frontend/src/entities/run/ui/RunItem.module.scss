@@ -1,0 +1,120 @@
+.card {
+	min-inline-size: 0;
+}
+
+.link {
+	display: grid;
+	gap: var(--space-md);
+	padding: fluid(24, 16);
+	border: 1px solid #e5dfd6;
+	border-radius: 0.75rem;
+	background-color: #fffdfa;
+	color: inherit;
+	text-decoration: none;
+	transition-duration: var(--duration);
+
+	@include hover {
+		border-color: var(--color-ink);
+	}
+
+	&:focus-visible {
+		@include focus-visible;
+	}
+}
+
+.header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.identity {
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.title {
+	@include fluid-text(28, 21);
+
+	color: var(--color-black);
+	font-family: var(--font-family-heading);
+	font-weight: 900;
+	line-height: 1.15;
+}
+
+.agent {
+	margin-block-start: 0.375rem;
+	color: var(--color-gray);
+	font-size: 0.875rem;
+
+	strong {
+		color: var(--color-black);
+		font-weight: 500;
+	}
+}
+
+.status {
+	--status-background: #eeeae3;
+	--status-color: var(--color-gray);
+
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 0.375rem;
+	padding: 0.25rem 0.625rem;
+	border-radius: 99px;
+	background-color: var(--status-background);
+	color: var(--status-color);
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1.5;
+
+	&::before {
+		@include square(0.375rem);
+
+		border-radius: 50%;
+		background-color: currentColor;
+		content: '';
+	}
+
+	&[data-status='running'] {
+		--status-background: #e9eef6;
+		--status-color: var(--color-ink);
+	}
+
+	&[data-status='succeeded'] {
+		--status-background: #e7f2ea;
+		--status-color: #24593e;
+	}
+
+	&[data-status='failed'] {
+		--status-background: #f8eae7;
+		--status-color: #963c36;
+	}
+}
+
+.metadata {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 0.65fr);
+	gap: 0.75rem var(--space-md);
+	padding-block-start: 0.75rem;
+	border-block-start: 1px solid #eee8df;
+	font-size: 0.875rem;
+	overflow-wrap: anywhere;
+
+	@include mobile {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	dt {
+		margin-block-end: 0.125rem;
+		color: var(--color-gray);
+		font-size: 0.75rem;
+	}
+
+	dd {
+		margin: 0;
+		color: var(--color-black);
+	}
+}
