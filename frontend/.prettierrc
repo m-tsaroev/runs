@@ -1,0 +1,12 @@
+useTabs: true
+semi: false
+singleQuote: true
+plugins:
+  - '@trivago/prettier-plugin-sort-imports'
+importOrder:
+  - '<THIRD_PARTY_MODULES>'
+  - '^@(app|pages|features|entities|shared)/'
+  - '^\.'
+importOrderSeparation: true
+importOrderSortSpecifiers: true
+importOrderSideEffects: false

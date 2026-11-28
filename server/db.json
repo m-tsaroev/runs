@@ -1,0 +1,79 @@
+{
+  "runs": [
+    {
+      "id": "runforge",
+      "name": "Runforge",
+      "repository": "runforge/web",
+      "branch": "feature/live-run-updates",
+      "agent": "Codex",
+      "status": "queued",
+      "createdAt": "2026-11-28T10:15:00.000Z",
+      "durationSeconds": null,
+      "logs": [
+        "Waiting for a worker to check out runforge/web at feature/live-run-updates."
+      ],
+      "result": null
+    },
+    {
+      "id": "ledgerline",
+      "name": "Ledgerline",
+      "repository": "ledgerline/payments-api",
+      "branch": "fix/reconcile-invoices",
+      "agent": "Claude",
+      "status": "succeeded",
+      "createdAt": "2026-11-27T14:40:00.000Z",
+      "durationSeconds": 3.42,
+      "logs": [
+        "Traced the invoice reconciliation flow to the duplicate payment handler.",
+        "Added a regression case for retried payment events.",
+        "The reconciliation tests now pass for both retries and first-time payments."
+      ],
+      "result": "Updated invoice reconciliation in ledgerline/payments-api to avoid counting a retried payment twice."
+    },
+    {
+      "id": "signalboard",
+      "name": "Signalboard",
+      "repository": "signalboard/dashboard",
+      "branch": "feature/alert-filters",
+      "agent": "Grok",
+      "status": "failed",
+      "createdAt": "2026-11-25T09:20:00.000Z",
+      "durationSeconds": 2.68,
+      "logs": [
+        "Reproduced the alert filter failure with an empty severity list.",
+        "The focused dashboard test still fails when clearing all filters."
+      ],
+      "result": "The alert filter still sends an invalid severity value after reset. The failing case is ready for review."
+    },
+    {
+      "id": "atlas-pages",
+      "name": "Atlas Pages",
+      "repository": "atlas-pages/site-builder",
+      "branch": "refactor/page-editor",
+      "agent": "Gemini",
+      "status": "running",
+      "createdAt": "2026-11-20T11:30:00.000Z",
+      "durationSeconds": null,
+      "logs": [
+        "Reading the page editor state and preview flow in atlas-pages/site-builder.",
+        "Separating draft updates from preview rendering.",
+        "Checking keyboard navigation and draft recovery on refactor/page-editor."
+      ],
+      "result": null
+    },
+    {
+      "id": "dockyard",
+      "name": "Dockyard",
+      "repository": "dockyard/deploy-cli",
+      "branch": "chore/update-deploy-config",
+      "agent": "Codex",
+      "status": "queued",
+      "createdAt": "2026-11-14T08:05:00.000Z",
+      "durationSeconds": null,
+      "logs": [
+        "Waiting for an available worker to review chore/update-deploy-config."
+      ],
+      "result": null
+    }
+  ]
+}

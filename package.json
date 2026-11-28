@@ -1,0 +1,11 @@
+{
+  "name": "runforge",
+  "private": true,
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter frontend --filter server --parallel run dev"
+  }
+}
